@@ -1,0 +1,114 @@
+/* ===== TIMELINE ===== */
+
+.timeline-list {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-primary);
+  z-index: 1;
+  transform: translateX(-4px);
+  transition: all var(--transition);
+}
+
+.timeline-dot.work { background: var(--blue); }
+.timeline-dot.gym { background: var(--green); }
+.timeline-dot.personal { background: var(--accent); }
+
+.timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.timeline-card:hover {
+  border-color: rgba(124,107,255,0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-card:hover .item-actions { opacity: 1; }
+
+.timeline-card-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timeline-card-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.timeline-card-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.timeline-card-body {
+  padding: 0 20px 16px;
+}
+
+.timeline-card-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.timeline-card-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.timeline-card-image:hover { opacity: 0.9; }
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}

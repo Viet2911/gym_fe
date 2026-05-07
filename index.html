@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/timeline.css" />
+  <link rel="stylesheet" href="css/gym.css" />
+  <link rel="stylesheet" href="css/weight.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/toast.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-mark">⬡</span>
+      <span class="logo-text">Chronicle</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">◈</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="timeline">
+        <span class="nav-icon">◎</span>
+        <span>Timeline</span>
+      </button>
+      <button class="nav-item" data-page="gym">
+        <span class="nav-icon">◉</span>
+        <span>Gym Log</span>
+      </button>
+      <button class="nav-item" data-page="weight">
+        <span class="nav-icon">◍</span>
+        <span>Weight</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+      <button class="config-btn" id="configBtn" title="Settings">
+        <span>⚙</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger">☰</button>
+    <span class="mobile-logo">Chronicle</span>
+    <div style="width:32px"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Dashboard Page -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle" id="dashDate">Hôm nay, <span></span></p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card accent">
+          <div class="stat-label">Streak hiện tại</div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-unit">ngày 🔥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tổng buổi tập</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-unit">buổi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tổng giờ tập</div>
+          <div class="stat-value" id="statHours">0</div>
+          <div class="stat-unit">giờ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cân nặng</div>
+          <div class="stat-value" id="statWeight">--</div>
+          <div class="stat-unit">kg</div>
+        </div>
+      </div>
+
+      <!-- Quick Check-in -->
+      <div class="quick-section">
+        <h2 class="section-title">Quick Gym</h2>
+        <div class="quick-checkin" id="quickCheckin">
+          <div class="checkin-status" id="checkinStatus">
+            <div class="status-dot idle"></div>
+            <span id="statusText">Chưa check-in hôm nay</span>
+          </div>
+          <div class="checkin-actions">
+            <select class="workout-select" id="quickWorkoutType">
+              <option value="Push">Push 💪</option>
+              <option value="Pull">Pull 🏋️</option>
+              <option value="Legs">Legs 🦵</option>
+              <option value="Cardio">Cardio 🏃</option>
+            </select>
+            <button class="btn btn-checkin" id="quickCheckinBtn">Check-in</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Timeline -->
+      <div class="quick-section">
+        <h2 class="section-title">Timeline gần nhất</h2>
+        <div class="recent-timeline" id="recentTimeline">
+          <div class="empty-state">Chưa có dữ liệu</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Page -->
+    <section class="page" id="page-timeline">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Timeline</h1>
+          <p class="page-subtitle">Nhật ký công việc & cuộc sống</p>
+        </div>
+        <button class="btn btn-primary" id="addTimelineBtn">+ Thêm mới</button>
+      </div>
+
+      <div class="timeline-filters">
+        <button class="filter-btn active" data-filter="all">Tất cả</button>
+        <button class="filter-btn" data-filter="work">Công việc</button>
+        <button class="filter-btn" data-filter="gym">Gym</button>
+        <button class="filter-btn" data-filter="personal">Cá nhân</button>
+      </div>
+
+      <div class="timeline-list" id="timelineList">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>Đang tải...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gym Page -->
+    <section class="page" id="page-gym">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Gym Log</h1>
+          <p class="page-subtitle">Check-in & theo dõi buổi tập</p>
+        </div>
+        <button class="btn btn-primary" id="gymCheckinBtn">Check-in</button>
+      </div>
+
+      <!-- Streak Banner -->
+      <div class="streak-banner" id="streakBanner">
+        <div class="streak-fire">🔥</div>
+        <div class="streak-info">
+          <div class="streak-num" id="streakNum">0</div>
+          <div class="streak-label">ngày streak</div>
+        </div>
+        <div class="streak-weeks" id="streakWeeks"></div>
+      </div>
+
+      <!-- Current Session -->
+      <div class="current-session" id="currentSession" style="display:none">
+        <div class="session-header">
+          <span class="session-badge">● LIVE</span>
+          <span id="sessionType"></span>
+        </div>
+        <div class="session-timer" id="sessionTimer">00:00:00</div>
+        <div class="session-start-time" id="sessionStartTime"></div>
+        <button class="btn btn-checkout" id="checkoutBtn">Checkout ✓</button>
+      </div>
+
+      <!-- Gym History -->
+      <div class="gym-history" id="gymHistory">
+        <div class="loading-state"><div class="spinner"></div><span>Đang tải...</span></div>
+      </div>
+    </section>
+
+    <!-- Weight Page -->
+    <section class="page" id="page-weight">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Weight Tracking</h1>
+          <p class="page-subtitle">Theo dõi cân nặng theo thời gian</p>
+        </div>
+        <button class="btn btn-primary" id="addWeightBtn">+ Cân nặng</button>
+      </div>
+
+      <!-- Weight Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Biểu đồ cân nặng</span>
+          <div class="chart-meta" id="weightMeta">-- kg hiện tại</div>
+        </div>
+        <canvas id="weightChart" width="800" height="300"></canvas>
+        <div class="chart-empty" id="chartEmpty">Chưa có dữ liệu cân nặng</div>
+      </div>
+
+      <!-- Weight List -->
+      <div class="weight-list" id="weightList">
+        <div class="loading-state"><div class="spinner"></div><span>Đang tải...</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modalOverlay">
+
+    <!-- Timeline Modal -->
+    <div class="modal" id="timelineModal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="timelineModalTitle">Thêm Timeline</h3>
+        <button class="modal-close" data-modal="timelineModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tlId" />
+        <div class="form-group">
+          <label class="form-label">Tiêu đề</label>
+          <input type="text" class="form-input" id="tlTitle" placeholder="Nhập tiêu đề..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Loại</label>
+          <div class="tag-select">
+            <button class="tag-btn active" data-tag="work">Công việc</button>
+            <button class="tag-btn" data-tag="gym">Gym</button>
+            <button class="tag-btn" data-tag="personal">Cá nhân</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nội dung</label>
+          <textarea class="form-input form-textarea" id="tlContent" placeholder="Ghi chú..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ảnh đính kèm</label>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <span class="upload-icon">⊕</span>
+              <span>Click hoặc kéo thả ảnh vào đây</span>
+            </div>
+            <img class="upload-preview" id="uploadPreview" style="display:none" alt="preview" />
+            <input type="file" id="imageFile" accept="image/*" style="display:none" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ngày</label>
+          <input type="datetime-local" class="form-input" id="tlDate" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal="timelineModal">Hủy</button>
+        <button class="btn btn-primary" id="saveTimelineBtn">Lưu</button>
+      </div>
+    </div>
+
+    <!-- Weight Modal -->
+    <div class="modal" id="weightModal">
+      <div class="modal-header">
+        <h3 class="modal-title">Ghi cân nặng</h3>
+        <button class="modal-close" data-modal="weightModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Cân nặng (kg)</label>
+          <input type="number" class="form-input form-large" id="weightValue" placeholder="70.5" step="0.1" min="30" max="200" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú</label>
+          <input type="text" class="form-input" id="weightNote" placeholder="VD: Sau tập, sáng sớm..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ngày</label>
+          <input type="date" class="form-input" id="weightDate" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal="weightModal">Hủy</button>
+        <button class="btn btn-primary" id="saveWeightBtn">Lưu</button>
+      </div>
+    </div>
+
+    <!-- Config Modal -->
+    <div class="modal" id="configModal">
+      <div class="modal-header">
+        <h3 class="modal-title">Cài đặt</h3>
+        <button class="modal-close" data-modal="configModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Google Apps Script URL</label>
+          <input type="url" class="form-input" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cloudinary Cloud Name</label>
+          <input type="text" class="form-input" id="cfgCloudName" placeholder="your-cloud-name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cloudinary Upload Preset</label>
+          <input type="text" class="form-input" id="cfgUploadPreset" placeholder="unsigned_preset" />
+        </div>
+        <div class="info-box">
+          <strong>Hướng dẫn:</strong><br/>
+          1. Deploy Apps Script → lấy Web App URL<br/>
+          2. Tạo Cloudinary account → lấy Cloud Name<br/>
+          3. Tạo unsigned Upload Preset trong Cloudinary<br/>
+          4. Điền vào đây và lưu
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal="configModal">Hủy</button>
+        <button class="btn btn-primary" id="saveConfigBtn">Lưu cài đặt</button>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal modal-sm" id="confirmModal">
+      <div class="modal-body" style="text-align:center;padding:2rem">
+        <div class="confirm-icon">⚠</div>
+        <h3 class="confirm-title" id="confirmTitle">Xác nhận xoá?</h3>
+        <p class="confirm-msg" id="confirmMsg">Hành động này không thể hoàn tác.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal="confirmModal">Hủy</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Xoá</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/modules/config.js"></script>
+  <script src="js/modules/api.js"></script>
+  <script src="js/modules/cloudinary.js"></script>
+  <script src="js/modules/toast.js"></script>
+  <script src="js/modules/modal.js"></script>
+  <script src="js/modules/chart.js"></script>
+  <script src="js/modules/timeline.js"></script>
+  <script src="js/modules/gym.js"></script>
+  <script src="js/modules/weight.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
